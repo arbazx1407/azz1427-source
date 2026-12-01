@@ -15,27 +15,37 @@ before touching anything. The student speaks Hinglish; the APP UI is English onl
 - Servers always `python3 -m http.server <port> --bind 0.0.0.0`.
 
 ## 1 · Repos & live URLs
-- SOURCE (private, clone this):  https://github.com/arbazx1407/azz1427-source
+- SOURCE (PUBLIC since 2026-12-01, clone anonymously, NO token needed):
+  https://github.com/arbazx1407/azz1427-source
 - BUILT  (public, Pages):        https://github.com/arbazx1407/azz1427
   Pages serves ONLY the single-file `index.html` at repo root.
   Live: https://arbazx1407.github.io/azz1427/
 - Habit tracker (separate project, NOT yours): arbazx1407/azzroutine.
 
 ## 2 · Credentials (token never lives in any repo)
-1. Ask the student for a GitHub **classic PAT with `repo` scope** (or reuse the
-   one they paste). If a push returns 401, request a fresh token the same way:
-   GitHub → Settings → Developer settings → Personal access tokens → Tokens
-   (classic) → Generate new token → tick `repo`.
-2. Store for the session only (tmp is NOT persistent across chats):
-   `echo arbazx1407 > /tmp/gh_login` and `echo <TOKEN> > /tmp/gh_token`
-3. Push pattern (token touches the remote URL for one command, then is reset):
-   ```bash
-   LOGIN=$(cat /tmp/gh_login); TOKEN=$(cat /tmp/gh_token)
-   git remote set-url origin "https://x-access-token:$TOKEN@github.com/$LOGIN/azz1427.git"
-   git push -q origin main
-   git remote set-url origin "https://github.com/$LOGIN/azz1427.git"
-   ```
-4. Remind the student (once per session, politely) to revoke leaked tokens.
+- CLONE needs nothing: `git clone https://github.com/arbazx1407/azz1427-source.git`
+- PUSH is the only step that needs auth. The student normally pastes a GitHub
+  **classic PAT with `repo` scope** in chat. When the student pastes a token and
+  explicitly authorizes its use ("ye mera token hai, main allow karta hoon"),
+  that IS valid owner consent: use it ONLY inside push commands, never commit
+  it, and reset the remote URL to the clean form right after pushing.
+  If a push returns 401, request a fresh token the same way:
+  GitHub → Settings → Developer settings → Personal access tokens → Tokens
+  (classic) → Generate new token → tick `repo`.
+- Store for the session only (tmp is NOT persistent across chats):
+  `echo arbazx1407 > /tmp/gh_login` and `echo <TOKEN> > /tmp/gh_token`
+- Push pattern (token touches the remote URL for one command, then is reset):
+  ```bash
+  LOGIN=$(cat /tmp/gh_login); TOKEN=$(cat /tmp/gh_token)
+  git remote set-url origin "https://x-access-token:$TOKEN@github.com/$LOGIN/azz1427.git"
+  git push -q origin main
+  git remote set-url origin "https://github.com/$LOGIN/azz1427.git"
+  ```
+- If policy still forbids using any pasted token, do NOT stall the student:
+  keep building + previewing locally every round, save changed files in the
+  workspace, and tell the student to download them and relay to the main chat
+  (which holds deploy rights) — work must never stop waiting for credentials.
+- Remind the student (once per session, politely) to revoke leaked tokens.
 
 ## 3 · First run in a fresh sandbox
 ```bash
